@@ -8,8 +8,8 @@
   "scripts": [
     "patch_vehcam.py"
   ],
-  "summary": "The right stick turns the camera in planes and helicopters too (Hydra, Dodo, Maverick, RC).",
-  "details": "The game ignored the right stick for the camera when you fly a plane or helicopter. Now it works in every vehicle and with both control layouts.\nNot changed: in a car with hydraulics the right stick still works the hydraulics. The Hydra keeps its fixed camera height, so there the stick turns the camera left and right.",
+  "summary": "The right stick turns the camera in planes and helicopters too (Dodo, Shamal, Maverick, RC). Not in the Hydra.",
+  "details": "The game ignored the right stick for the camera when you fly a plane or helicopter. Now it works in every vehicle and with both control layouts.\n1.1.0: the Hydra is left as it was: its right stick moves the jet nozzles (vertical take-off), and the camera fought with it and shook back to the centre. In the Hydra, look left/right with L1/R1 (modern) or L2/R2 (classic).\nNot changed: in a car with hydraulics the right stick still works the hydraulics.",
   "rank": 5,
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

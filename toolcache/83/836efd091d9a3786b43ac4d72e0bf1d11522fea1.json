@@ -1,0 +1,1 @@
+{"cmd": ["rustc", "--print", "sysroot"], "stdout": "QzpcVXNlcnNccGhvb25cLnJ1c3R1cFx0b29sY2hhaW5zXHN0YWJsZS14ODZfNjQtcGMtd2luZG93cy1tc3ZjCg==", "stderr": "", "outs": []}
