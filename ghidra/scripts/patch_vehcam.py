@@ -4,13 +4,18 @@
    for the driver of a helicopter or plane (vehicle type +0x5a0 = 3 / 4) and for a flying RC vehicle. The test at
    `lwz r3, 0x5a0(r28)` becomes a branch past it (0x34f0d4 -> 0x34f120, 0x34f3c0 -> 0x34f404). The hydraulics,
    passenger and disabled-controls checks stay.
-2. No pull-back while looking (aircraft). CCam::Process_FollowCar_SA (0x30f5d0) is a camera on a string: every frame
-   the angle is pulled toward the direction the vehicle travels (fCamControlBetaSpeed = f27, added to the stick at
-   0x310af8: fmadds f2, f25, f29, f27) and the pitch toward its target (fTargetDiff, kept at 0x1d8(r1), added at
-   0x310cc0). A fast aircraft pulls hard, so the stick fought it and the view shook back (owner test, v1.0/1.2).
-   In a helicopter or plane (r31 = vehicle, +0x5a0 = 3 / 4): while the stick moves sideways (f25 != 0) the sideways
-   pull is 0; while it moves up/down (f28 != 0) the pitch pull is 0. Released, the string brings the view back
-   behind the aircraft as before. Cars, bikes and boats are not changed. (f26 = 0.0 in this function.)
+2. The look stays where you put it (aircraft). CCam::Process_FollowCar_SA (0x30f5d0) is a camera on a string: every
+   frame the angle is pulled toward the direction the vehicle travels (fCamControlBetaSpeed = f27 =
+   (target - Beta) / max(1, time step), added to the stick at 0x310af8: fmadds f2, f25, f29, f27; the speed is
+   capped at fDiffBetaCap, 0.1 rad per step for planes) and the pitch toward its target (fTargetDiff, kept at
+   0x1d8(r1), added at 0x310cc0). A fast aircraft pulls hard: the view snapped back the moment the stick was let go
+   (owner tests of 1.0 and 1.3). In a helicopter or plane (r31 = vehicle, +0x5a0 = 3 / 4):
+     stick moved sideways (f25 != 0): no sideways pull, and the look offset O = Beta - target is saved;
+     stick released: the pull goes toward target + O (wrapped to +-pi), so the camera keeps that angle to the
+     aircraft's flight direction and turns with it; push the stick back to centre the view.
+     stick moved up/down (f28 != 0): no pitch pull (released, the pitch returns as before).
+   O is kept in 0xa5fbe8 (the keyboard camera's pitch static, keyboard only) and set to 0 in any other vehicle.
+   Cars, bikes and boats are not changed. (f26 = 0.0 in this function.)
 3. Hydra thrust lever on d-pad Up / Down. CPlane::ProcessControlInputs (0x5885a8) moved the nozzles (+0x87c,
    0 = jet, 5000 = vertical) with the right stick Y; that branch (0x588cb8) now goes to new code: a lever with three
    positions, kept in the keyboard-only static 0x7c7f18 (1 at start; the PS3 has no keyboard):
@@ -25,7 +30,7 @@
 4. Radio on d-pad Left / Right in the Hydra. CPad::ChangeStationUp/DownJustDown (0x120250 / 0x1202d8) read mapping
    0xc / 0xd; they are rewritten (same logic) to read VITAL_STATS (0xe, d-pad Left) / GANG_IGNORE (0x2b, Right) when
    FindPlayerVehicle (0x361354) is a Hydra (model 520).
-v1.1.0 left the Hydra out; v1.2.0 used the keyboard nozzle toggle on d-pad Right (owner: bad). Both replaced."""
+v1.3.0 only stopped the pull while the stick was held; v1.1.0 left the Hydra out; v1.2.0 used the keyboard nozzle toggle on d-pad Right (owner: bad). Both replaced."""
 import os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cavelib
@@ -68,6 +73,11 @@ fmuls = lambda t, a, c: A(59, 25, t, a, 0, c)
 fmadds = lambda t, a, c, b: A(59, 29, t, a, b, c)    # t = a*c + b
 fnmsubs = lambda t, a, c, b: A(59, 30, t, a, b, c)   # t = b - a*c
 fmr = lambda t, b: 63 << 26 | t << 21 | b << 11 | 72 << 1
+fsubs = lambda t, a, b: A(59, 20, t, a, b, 0)
+fadds = lambda t, a, b: A(59, 21, t, a, b, 0)
+fdivs = lambda t, a, b: A(59, 18, t, a, b, 0)
+fsel = lambda t, a, b, c: A(63, 23, t, a, b, c)     # t = a >= 0 ? c : b
+fneg = lambda t, b: 63 << 26 | t << 21 | b << 11 | 40 << 1
 fcmpu = lambda a, b, cr=0: 63 << 26 | cr << 23 | a << 16 | b << 11
 fctiwz = lambda t, b: 63 << 26 | t << 21 | b << 11 | 15 << 1
 MFLR0, MTLR0, BLR, NOP = 0x7C0802A6, 0x7C0803A6, 0x4E800020, 0x60000000
@@ -117,6 +127,7 @@ IS_RELEASED, IS_ANALOG, IS_MAPPED, TOUCH_RADIO = 0xDEC1C, 0xDEA20, 0xDE9B4, 0x10
 FIND_PLAYER_VEHICLE = 0x361354
 STATE_HI, STATE = 0x7C, 0x7F18           # 0x7c7f18 lever (int), 0x7c7f04 nozzle limit (short), 0x7c7ee8 rate
 LAST = 0xA5FBD8                          # last Hydra pointer
+OFFSET = 0xA5FBE8                        # aircraft look offset (float), keyboard-camera static
 TS = 0xA77E1C                            # CTimer::ms_fTimeStep
 
 # ---- checks on the original code -----------------------------------------------------------------------------------
@@ -136,15 +147,32 @@ a = Asm(at)
 # constants
 a.L("c_acc"); a.word(struct.unpack(">I", struct.pack(">f", 0.004))[0])
 a.L("c_max"); a.word(struct.unpack(">I", struct.pack(">f", -0.15))[0])
+for v in (1.0, 3.14159265, 6.28318531):
+    a.word(struct.unpack(">I", struct.pack(">f", v))[0])
+CH, CL = hi_lo(a.labels["c_acc"])
 
+LH, LL = hi_lo(LAST)
+TH, TL = hi_lo(TS)
 # ---- 2. camera ----
+OH, OL = hi_lo(OFFSET)
 a.L("cam")
 a(lwz(3, 0x5A0, 31), cmpwi(3, 3)); a.j("beq", "cam_air")
 a(cmpwi(3, 4)); a.j("beq", "cam_air")
+a(lis(9, OH), stfs(26, OL, 9))                       # not an aircraft: forget the look offset
 a(fmadds(2, 25, 29, 27)); a.j("b", 0x310AFC)
 a.L("cam_air")
-a(fmr(5, 27), fcmpu(25, 26)); a.j("beq", "cam_y")
-a(fmr(5, 26))
+a(lis(6, TH), lfs(1, TL, 6), lis(10, CH), lfs(3, CL + 8, 10))      # f1 = time step, f3 = 1.0
+a(fsubs(4, 1, 3), fsel(4, 4, 3, 1))                  # f4 = max(1, time step), as the game divides f27 by it
+a(lis(9, OH), fcmpu(25, 26)); a.j("beq", "cam_free")
+a(fmuls(5, 27, 4), fneg(5, 5), stfs(5, OL, 9), fmr(5, 26)); a.j("b", "cam_y")   # held: offset = Beta - target
+a.L("cam_free")
+a(lfs(6, OL, 9), fmadds(5, 27, 4, 6), lfs(7, CL + 12, 10), fcmpu(5, 7)); a.j("ble", "cam_w1")
+a(lfs(8, CL + 16, 10), fsubs(5, 5, 8))
+a.L("cam_w1")
+a(fneg(7, 7), fcmpu(5, 7)); a.j("bge", "cam_w2")
+a(lfs(8, CL + 16, 10), fadds(5, 5, 8))
+a.L("cam_w2")
+a(fdivs(5, 5, 4))                                    # pull toward (target + offset)
 a.L("cam_y")
 a(fcmpu(28, 26)); a.j("beq", "cam_go")
 a(stfs(26, 0x1D8, 1))
@@ -152,8 +180,6 @@ a.L("cam_go")
 a(fmadds(2, 25, 29, 5)); a.j("b", 0x310AFC)
 
 # ---- 3. Hydra lever ----
-LH, LL = hi_lo(LAST)
-TH, TL = hi_lo(TS)
 a.L("noz")
 a(lis(9, LH), lwz(4, LL, 9), cmpw(4, 29)); a.j("beq", "noz_same")
 a(stw(29, LL, 9), li(4, 1), lis(8, STATE_HI), stw(4, STATE, 8))
@@ -181,7 +207,6 @@ a(mr(7, 5))
 a.L("noz_store")
 a(sth(7, 0x87C, 29), cmpwi(4, 2)); a.j("bne", "noz_done")
 a(lwz(3, 0x14, 29), cmpwi(3, 0)); a.j("beq", "noz_done")
-CH, CL = hi_lo(a.labels["c_acc"])
 a(lfs(3, 0x10, 3), lfs(4, 0x14, 3), lfs(5, 0x18, 3), lfs(6, 0x44, 29), lfs(7, 0x48, 29), lfs(8, 0x4C, 29))
 a(fmuls(9, 6, 3), fmadds(9, 7, 4, 9), fmadds(9, 8, 5, 9))
 a(lis(10, CH), lfs(10, CL + 4, 10), fcmpu(9, 10)); a.j("ble", "noz_done")
