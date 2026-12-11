@@ -1,6 +1,6 @@
 {
   "id": "vehcam",
-  "name": "360 camera in every vehicle + Hydra d-pad lever",
+  "name": "Aircraft camera + Hydra car camera and d-pad lever",
   "group": "Camera",
   "order": 8,
   "default": true,
@@ -8,8 +8,8 @@
   "scripts": [
     "patch_vehcam.py"
   ],
-  "summary": "Right stick turns the camera all the way around in every vehicle and it stays where you leave it. Hydra: thrust lever on d-pad Up/Down, radio on Left/Right.",
-  "details": "Camera (all vehicles, aircraft too): the right stick turns the view all the way around, 360 degrees. Let go and it keeps that angle while it follows the vehicle (look to the side or backwards as long as you like); push the stick back to bring it behind again. Each new vehicle starts looking straight behind.\nHydra (only the Hydra):\n- The Hydra starts hovering (nozzles down).\n- d-pad Down: nozzles swing forward, jet flight (like holding the right stick forward before).\n- d-pad Up from jet flight: back to hover. Up again: reverse thrust, the Hydra moves backwards. Down: back to hover.\n- Radio stations: d-pad Left/Right instead of Up/Down.\nNot changed: in a car with hydraulics the right stick still works the hydraulics.\n1.6.0: fixes the endless spin of 1.5.0 and the Hydra camera lock. 1.5.0: 360-degree camera. 1.3.0: d-pad lever, radio on Left/Right. 1.2.0: nozzle toggle on d-pad Right. 1.1.0: Hydra left out. 1.0.0: first version.",
+  "summary": "Right stick turns the camera in planes and helicopters. The Hydra uses the same camera as a car, thrust lever on d-pad Up/Down, radio on Left/Right.",
+  "details": "Camera: the right stick now works in planes and helicopters (the game ignored it there). Cars, bikes and boats keep the original camera.\nHydra: it uses exactly the camera of an ordinary car (like a Phoenix or Sabre), so the right stick moves the view even when it stands still.\nHydra thrust lever (only the Hydra): it starts hovering; d-pad Down = jet flight; Up from jet = hover; Up again = reverse thrust (moves backwards); Down = back to hover. Radio stations: d-pad Left/Right.\nNot changed: in a car with hydraulics (lowriders) the right stick still works the hydraulics.\n1.7.0: car cameras back to the original, Hydra gets the car camera. 1.3.0-1.6.0: camera experiments. 1.2.0: nozzle toggle on d-pad Right. 1.1.0: Hydra left out. 1.0.0: first version.",
   "rank": 5,
-  "version": "1.6.0"
+  "version": "1.7.0"
 }
