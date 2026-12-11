@@ -1,6 +1,6 @@
 {
   "id": "vehcam",
-  "name": "Free camera in every vehicle",
+  "name": "Free camera in every vehicle + Hydra d-pad lever",
   "group": "Camera",
   "order": 8,
   "default": true,
@@ -8,8 +8,8 @@
   "scripts": [
     "patch_vehcam.py"
   ],
-  "summary": "The right stick turns the camera in planes and helicopters too, the Hydra included. Hydra nozzles: d-pad Right.",
-  "details": "The game ignored the right stick for the camera when you fly a plane or helicopter. Now it works in every vehicle and with both control layouts.\nHydra: the right stick used to move the jet nozzles, so it fought with the camera. Now d-pad Right switches the nozzles, like a VTOL switch: press once and they swing to jet mode, press again and they swing back to hover (about 4 seconds). The direction is remembered, so a new Hydra keeps the last one.\nNot changed: in a car with hydraulics the right stick still works the hydraulics.\n1.2.0: Hydra nozzles on d-pad Right, free camera in the Hydra. 1.1.0: Hydra left out. 1.0.0: first version.",
+  "summary": "Right stick turns the camera in every vehicle, aircraft too, without snapping back while you look. Hydra: thrust lever on d-pad Up/Down, radio on Left/Right.",
+  "details": "Camera: the right stick now works in planes and helicopters. While you hold the stick, the camera no longer pulls back behind the aircraft; let go and it returns behind it smoothly. Cars, bikes and boats are unchanged.\nHydra (only the Hydra):\n- The Hydra starts hovering (nozzles down).\n- d-pad Down: nozzles swing forward, jet flight (like holding the right stick forward before).\n- d-pad Up from jet flight: back to hover. Up again: reverse thrust, the Hydra moves backwards. Down: back to hover.\n- Radio stations: d-pad Left/Right instead of Up/Down.\nNot changed: in a car with hydraulics the right stick still works the hydraulics.\n1.3.0: d-pad lever, radio on Left/Right, no camera pull while looking in aircraft. 1.2.0: nozzle toggle on d-pad Right. 1.1.0: Hydra left out. 1.0.0: first version.",
   "rank": 5,
-  "version": "1.2.0"
+  "version": "1.3.0"
 }
