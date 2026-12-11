@@ -1,11 +1,11 @@
 {
  "format": 1,
  "min_app": "2.0.0",
- "updated": "2026-12-11 10:15",
+ "updated": "2026-12-11 10:22",
  "patches": {
   "controlsmodern": "1.0.0",
   "controlsclassic": "1.0.0",
-  "vehcam": "1.4.0",
+  "vehcam": "1.5.0",
   "skin": "1.0.0",
   "plants": "1.0.0",
   "grassdraw": "1.0.0",
@@ -28,7 +28,7 @@
  "files": {
   "06_controls_modern.json": "7688bff10be8da7f30f242716ea66d27cc4bcba0",
   "07_controls_classic.json": "8593147639405b00f631c87dbceb6e8b749b2747",
-  "08_vehcam.json": "633c5b9356f0acbc58d757f65c24e65ce40ddc3f",
+  "08_vehcam.json": "f690ba3bf5772fd4fcd53b220f7789e7fa9ad68b",
   "10_skin.json": "0d787638f093e44f19b20c40d806a3537d877cf9",
   "30_plants.json": "a0b7bfacdae985bc1ace236b8488cbe4e2f05f53",
   "31_grassdraw.json": "e4ac0c70a60e7ebc748ce871faca8733bfc9fd3d",
@@ -75,7 +75,7 @@
   "ghidra/scripts/patch_skinbones.py": "da517d3498f4b6449709241f2d0d595468e5c7a1",
   "ghidra/scripts/patch_skinface.py": "abf069b6d4c40febb94d589ee1230f649a5408e3",
   "ghidra/scripts/patch_sundim.py": "b6c25ad8450b16940861cf7c521144f7d798a35e",
-  "ghidra/scripts/patch_vehcam.py": "8413dcd26e545a179685194db21da6caa730a328",
+  "ghidra/scripts/patch_vehcam.py": "b71d8fabcc8fad1b67acd88d003bb6c39a9b44dd",
   "ghidra/scripts/skinface.c": "c737151eb08ddb0b07f40015ce2c36e97acc9ab5",
   "slots.json": "c62159ac341231f9154f3104e732453a5e6f1b05",
   "toolcache/01/0143ed48f1273573e4e24df6bd95c7f3540838d0.json": "5d10685fadab8e80d0e4c53a7f39df78b44e609c",
