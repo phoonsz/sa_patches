@@ -1,0 +1,23 @@
+{
+  "id": "radiosity",
+  "name": "PS2 radiosity (bloom)",
+  "group": "Post effects",
+  "order": 70,
+  "default": true,
+  "status": "tested",
+  "scripts": [
+    "patch_radiosity.py"
+  ],
+  "needs": [
+    "postfx",
+    "grain"
+  ],
+  "summary": "The PS2 glow on bright areas.",
+  "details": "The PS3 Radiosity was a broken mobile port. This redoes it: downsample twice, keep what is brighter than the limit, add it back over the scene. Always on, like the PS2.",
+  "conflicts": [
+    "radiosityfast",
+    "radiosityultra"
+  ],
+  "rank": 17,
+  "version": "1.0.0"
+}

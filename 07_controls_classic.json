@@ -1,0 +1,21 @@
+{
+  "id": "controlsclassic",
+  "name": "Controls: classic (PS2)",
+  "group": "Controls",
+  "order": 7,
+  "default": false,
+  "status": "untested",
+  "scripts": [
+    "patch_controls.py"
+  ],
+  "args": [
+    "--classic"
+  ],
+  "conflicts": [
+    "controlsmodern"
+  ],
+  "summary": "PS2 layout: X accelerate, Square brake, R1 handbrake, Circle fire; PS2 cheats work.",
+  "details": "Locks the game's own classic table (Rockstar's PS3 version of the PS2 layout):\n- on foot: X sprint, Square jump, Circle attack, Triangle enter, L3 crouch, R1 target, L2/R2 weapon switch\n- in vehicles: X accelerate, Square brake/reverse, R1 handbrake, Circle fire, L3 horn, L2/R2 look left/right, Select camera, d-pad up/down radio\nCheats: shoulder buttons in the right order, so PS2 cheat sequences work (same as the modern option).",
+  "rank": 4,
+  "version": "1.0.0"
+}

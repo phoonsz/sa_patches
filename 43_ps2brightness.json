@@ -1,0 +1,15 @@
+{
+  "id": "ps2brightness",
+  "name": "PS2 brightness setting",
+  "group": "Colour and light",
+  "order": 43,
+  "default": true,
+  "status": "tested",
+  "scripts": [
+    "patch_ps2brightness.py"
+  ],
+  "summary": "Menu brightness only changes the ambient light, as on the PS2.",
+  "details": "The PS3 applied the brightness twice: to the ambient light and to the whole picture. The screen step is removed.",
+  "rank": 11,
+  "version": "1.0.0"
+}

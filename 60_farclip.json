@@ -1,0 +1,22 @@
+{
+  "id": "farclip",
+  "name": "PS2 draw distance",
+  "group": "Distance",
+  "order": 60,
+  "default": true,
+  "status": "tested",
+  "scripts": [
+    "patch_farclip.py"
+  ],
+  "summary": "No mobile cap on the far clip: distance comes from timecyc.dat.",
+  "details": "Mobile/PS3 capped the far clip at 450-800. Now the timecyc value is used as on the PS2 (put the PS2 timecyc.dat in mods).",
+  "data": [
+    "mods/data/timecyc.dat (PS2)",
+    "seabed.ipl, .ide draw distances (optional)"
+  ],
+  "rank": 12,
+  "needs": [
+    "modsmem"
+  ],
+  "version": "1.0.0"
+}

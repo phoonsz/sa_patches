@@ -1,0 +1,15 @@
+{
+  "id": "coronaz",
+  "name": "Sun glow over everything",
+  "group": "Sun",
+  "order": 90,
+  "default": true,
+  "status": "tested",
+  "scripts": [
+    "patch_coronaz.py"
+  ],
+  "summary": "Corona glow drawn without the forced depth test (PS2 behaviour).",
+  "details": "PC/mobile hide the sun glow behind every car and tree. The PS2 draws it over the whole picture. One call removed.",
+  "rank": 14,
+  "version": "1.0.0"
+}

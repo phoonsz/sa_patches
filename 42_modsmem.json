@@ -1,0 +1,19 @@
+{
+  "id": "modsmem",
+  "name": "Mods folder (required)",
+  "group": "Base",
+  "order": 42,
+  "default": true,
+  "status": "tested",
+  "scripts": [
+    "patch_modsmem.py"
+  ],
+  "summary": "Loads replaced game files from USRDIR/mods. Required by every patch that uses game files; it is switched on with them.",
+  "details": "Every file the game opens is first looked up in USRDIR/mods/<path as spelled in the .obb>. If it is there, that copy is used instead of the one in PS3Data.obb / PS3DataMain.obb.\nNeeded by every mod that ships data files (PS2 timecyc, grass models, stream.ini, skin...).",
+  "data": [
+    "USRDIR/mods/..."
+  ],
+  "rank": 1,
+  "required": true,
+  "version": "1.0.0"
+}

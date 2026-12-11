@@ -1,0 +1,21 @@
+{
+  "id": "grain",
+  "name": "PS2 grain",
+  "group": "Post effects",
+  "order": 51,
+  "default": true,
+  "status": "tested",
+  "scripts": [
+    "patch_grain.py"
+  ],
+  "args": [
+    "--ps2"
+  ],
+  "needs": [
+    "postfx"
+  ],
+  "summary": "Noise over night vision / thermal goggles, PS2 style.",
+  "details": "Makes the grain texture again and refills it every frame with the PS2 alpha rule.",
+  "rank": 16,
+  "version": "1.0.0"
+}

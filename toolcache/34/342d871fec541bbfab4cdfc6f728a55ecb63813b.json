@@ -1,0 +1,1 @@
+{"cmd": ["llvm-objcopy", "-O", "binary", "--only-section=.text", "c.o", "c.bin"], "rc": 0, "stdout": "", "stderr": "", "outs": ["+CH/gXwIAqb4AQCQSz9CnWAAAAAsAwAAQYIAHDxgAL08gD+AkINGiJCDRoxLmlrFYAAAAEuabVVgAAAA6AEAkHwIA6Y4IQCAToAAIA=="]}

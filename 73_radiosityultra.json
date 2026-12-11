@@ -1,0 +1,26 @@
+{
+  "id": "radiosityultra",
+  "name": "PS2 radiosity (bloom), ultra fast",
+  "group": "Post effects",
+  "order": 73,
+  "default": false,
+  "status": "untested",
+  "scripts": [
+    "patch_radiosity.py"
+  ],
+  "needs": [
+    "postfx",
+    "grain"
+  ],
+  "summary": "PS2 bloom at about 40% of the normal cost (720p). Slightly rougher glow edges.",
+  "details": "Like the fast version, plus: the screen is shrunk to 1/4 size in one step instead of two (1/2 then 1/4), all small steps stay in one texture, and the front buffer is not updated after the glow (only the speed blur reads it; it then shows the picture without glow). Full-screen work per frame: about 2.4 screens (normal 6, fast 3.7). The one-step shrink skips some pixels, so the glow can flicker a little on thin bright lines.",
+  "args": [
+    "--ultra"
+  ],
+  "conflicts": [
+    "radiosity",
+    "radiosityfast"
+  ],
+  "rank": 19,
+  "version": "1.0.0"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "postfx",
+  "name": "Post effects chain",
+  "group": "Post effects",
+  "order": 50,
+  "default": true,
+  "status": "tested",
+  "scripts": [
+    "patch_postfx_render.py"
+  ],
+  "args": [
+    "--gpu-copy",
+    "--no-heat-stencil",
+    "--heat-no-mask",
+    "--thermal-single"
+  ],
+  "summary": "Brings back CPostEffects::Render: night/thermal vision, heat haze, speed FX, CCTV...",
+  "details": "The PS3 never called the PC/PS2 post-effects chain. This calls it again, with a GPU screen copy (the CPU copy aborted on PS3), heat haze without stencil (no white screen), single-load thermal vision.",
+  "rank": 15,
+  "version": "1.0.0"
+}

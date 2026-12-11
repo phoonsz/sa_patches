@@ -1,0 +1,18 @@
+{
+  "id": "alphamode3",
+  "name": "Alpha mode 3 (blend, no cut)",
+  "group": "Colour and light",
+  "order": 41,
+  "default": false,
+  "status": "tested",
+  "scripts": [
+    "patch_alphamode3.py"
+  ],
+  "conflicts": [
+    "alphadual"
+  ],
+  "summary": "OLD: alphamode 3 = blending without the alpha test. Replaced by the PS2 alpha test (alphadual).",
+  "details": "Unused texdb alphamode 3 is made to mean: blend on, alpha test off. Modes 0-2 unchanged. Used by the grass textures so faint blade edges are not cut.",
+  "rank": 10,
+  "version": "1.0.0"
+}

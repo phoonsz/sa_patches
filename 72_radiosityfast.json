@@ -1,0 +1,26 @@
+{
+  "id": "radiosityfast",
+  "name": "PS2 radiosity (bloom), fast",
+  "group": "Post effects",
+  "order": 72,
+  "default": false,
+  "status": "untested",
+  "scripts": [
+    "patch_radiosity.py"
+  ],
+  "needs": [
+    "postfx",
+    "grain"
+  ],
+  "summary": "The same PS2 bloom with about 40% less full-screen work (good for 720p).",
+  "details": "Same steps and maths as the PS2 radiosity patch, but the small passes draw straight into the bloom's own textures (render-target switch) instead of the corner of the scene. Full-screen work per frame: normal about 6 screens, fast about 3.7.",
+  "args": [
+    "--rt"
+  ],
+  "conflicts": [
+    "radiosity",
+    "radiosityultra"
+  ],
+  "rank": 18,
+  "version": "1.0.0"
+}

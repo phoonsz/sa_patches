@@ -1,0 +1,19 @@
+{
+  "id": "ps2blur",
+  "name": "PS2 colour filter blur",
+  "group": "Post effects",
+  "order": 71,
+  "default": true,
+  "status": "tested",
+  "scripts": [
+    "patch_ps2blur.py"
+  ],
+  "needs": [
+    "postfx",
+    "ps2colour"
+  ],
+  "summary": "The soft double image of the PS2 colour filter.",
+  "details": "The PS2 adds its second filter layer shifted by a few pixels, which softens the picture. Mixed in before the final blit.",
+  "rank": 20,
+  "version": "1.0.0"
+}

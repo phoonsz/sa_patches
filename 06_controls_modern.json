@@ -1,0 +1,21 @@
+{
+  "id": "controlsmodern",
+  "name": "Controls: modern",
+  "group": "Controls",
+  "order": 6,
+  "default": true,
+  "status": "untested",
+  "scripts": [
+    "patch_controls.py"
+  ],
+  "args": [
+    "--modern"
+  ],
+  "conflicts": [
+    "controlsclassic"
+  ],
+  "summary": "Modern layout (R2 accelerate, L2 brake), always; PS2 cheats work.",
+  "details": "Locks the game's own \"Standard\" control table (the PS3 default), whatever the menu's Control Scheme setting says.\nCheats: the shoulder buttons reach the cheat code in the right order (L1/L2 and R1/R2 were swapped), so PS2 cheat sequences work.",
+  "rank": 3,
+  "version": "1.0.0"
+}

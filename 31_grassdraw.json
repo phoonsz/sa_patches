@@ -1,0 +1,42 @@
+{
+  "id": "grassdraw",
+  "name": "PS2 grass drawing",
+  "group": "Grass",
+  "order": 31,
+  "default": true,
+  "status": "tested",
+  "scripts": [
+    "patch_grassdraw_ps2.py"
+  ],
+  "args": [
+    "@PLANTS",
+    "@SURFINFO",
+    "@WORK"
+  ],
+  "isolated": false,
+  "needs": [
+    "modsmem",
+    "plants"
+  ],
+  "deps": [
+    "grassvar_ps2.py",
+    "../grassdraw/grass_ps2.rs",
+    "../../ps2/MODELS/GRASS/GRASS2_1.DFF",
+    "../../ps2/MODELS/GRASS/GRASS2_2.DFF",
+    "../../ps2/MODELS/GRASS/GRASS2_3.DFF",
+    "../../ps2/MODELS/GRASS/GRASS2_4.DFF",
+    "../../ps2/MODELS/GRASS/GRASS3_1.DFF",
+    "../../ps2/MODELS/GRASS/GRASS3_2.DFF",
+    "../../ps2/MODELS/GRASS/GRASS3_3.DFF",
+    "../../ps2/MODELS/GRASS/GRASS3_4.DFF",
+    "grass_texgain_ps2.json"
+  ],
+  "summary": "Draws the grass like the PS2 (Rust code compiled into the EBOOT).",
+  "details": "Compiles grassdraw/grass_ps2.rs for PowerPC and calls it where the empty CPlantMgr::Render was. Wind, colours, sizes and fading follow the PS2.\nSlowest step to build (Rust compile); the builder caches it.\n2026-12-10: batched (RwIm3D, a few draw calls per frame instead of one per plant); colour x255/128 like the PS2 GS.\n2026-12-10b: colour split between texture (txd_gain textures, mods/texdb/txd) and vertex per texture (grass_texgain_ps2.json): the PS2's 2x range without clamping.\n2026-12-10: approved by the owner (build grassbudget): atlas texture, PS2 opacity, one pass, nearest-first budget.",
+  "data": [
+    "grass models and textures in gta3.img (mods)"
+  ],
+  "rank": 7,
+  "version": "1.0.0",
+  "frozen": true
+}

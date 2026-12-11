@@ -1,0 +1,15 @@
+{
+  "id": "ps2colour",
+  "name": "PS2 colour filter",
+  "group": "Colour and light",
+  "order": 40,
+  "default": true,
+  "status": "tested",
+  "scripts": [
+    "patch_ps2colour.py"
+  ],
+  "summary": "Screen colour filter uses the PS2 formula from timecyc.dat.",
+  "details": "PS2: out = src*rgb1/128 + src*rgb2/128*a2/128.\nPS3 used colorcycle.dat and only the hue of the filter colours. After this patch colorcycle.dat has no effect and the picture gets the PS2 tint.",
+  "rank": 8,
+  "version": "1.0.0"
+}

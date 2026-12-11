@@ -1,0 +1,18 @@
+{
+  "id": "novsync",
+  "name": "No vsync",
+  "group": "Performance",
+  "order": 82,
+  "default": false,
+  "status": "untested",
+  "scripts": [
+    "patch_novsync.py"
+  ],
+  "args": [],
+  "needs": [],
+  "conflicts": [],
+  "summary": "Frames show as soon as they are ready, no waiting for the TV refresh (may tear).",
+  "details": "The PS3 flips with VSYNC: a frame that misses the 30 fps refresh waits for the next one, so a slightly slow frame drops the game to 15 fps. This sets the game's flip mode setting (0x77e5f4) to 0, so it flips in HSYNC mode right away: frame rate goes to whatever the GPU manages (e.g. 22-28 fps) instead of 15, with some screen tearing.",
+  "rank": 21,
+  "version": "1.0.0"
+}

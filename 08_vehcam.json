@@ -1,0 +1,15 @@
+{
+  "id": "vehcam",
+  "name": "Free camera in every vehicle",
+  "group": "Camera",
+  "order": 8,
+  "default": true,
+  "status": "untested",
+  "scripts": [
+    "patch_vehcam.py"
+  ],
+  "summary": "The right stick turns the camera in planes and helicopters too (Hydra, Dodo, Maverick, RC).",
+  "details": "The game ignored the right stick for the camera when you fly a plane or helicopter. Now it works in every vehicle and with both control layouts.\nNot changed: in a car with hydraulics the right stick still works the hydraulics. The Hydra keeps its fixed camera height, so there the stick turns the camera left and right.",
+  "rank": 5,
+  "version": "1.0.0"
+}

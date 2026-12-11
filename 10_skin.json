@@ -1,0 +1,29 @@
+{
+  "id": "skin",
+  "name": "Player skin",
+  "group": "Player",
+  "order": 10,
+  "default": true,
+  "status": "tested",
+  "scripts": [
+    "patch_skin.py",
+    "patch_cutscene.py",
+    "patch_skinbones.py",
+    "patch_skinface.py",
+    "patch_cutsceneanim.py"
+  ],
+  "deps": [
+    "skinface.c"
+  ],
+  "summary": "Play as any model named in mods/skin.txt, also in cutscenes.",
+  "details": "One unit made of five scripts:\n- skin: the player model comes from USRDIR/mods/skin.txt (e.g. \"claude\"); no file = normal CJ with clothes.\n- cutscene: the same model replaces CJ in cutscenes.\n- skinbones: the model keeps its own bone layout.\n- skinface: face and chest follow the skin's own bind pose.\n- cutsceneanim: cutscene animation works on the new skin.\nWithout skin.txt the game is unchanged.",
+  "data": [
+    "mods/skin.txt (one model name)",
+    "the skin's DFF/TXD in the game archives or mods/"
+  ],
+  "rank": 2,
+  "needs": [
+    "modsmem"
+  ],
+  "version": "1.0.0"
+}

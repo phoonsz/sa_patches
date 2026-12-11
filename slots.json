@@ -1,0 +1,90 @@
+{
+ "patch_controls.py": [
+  12779520,
+  1024
+ ],
+ "patch_vehcam.py": [
+  12780544,
+  1024
+ ],
+ "patch_skin.py": [
+  12781568,
+  1536
+ ],
+ "patch_cutscene.py": [
+  12783104,
+  1280
+ ],
+ "patch_skinbones.py": [
+  12784384,
+  1536
+ ],
+ "patch_skinface.py": [
+  12785920,
+  2304
+ ],
+ "patch_cutsceneanim.py": [
+  12788224,
+  1536
+ ],
+ "patch_plants.py": [
+  12789760,
+  2304
+ ],
+ "patch_grassdraw_ps2.py": [
+  12792064,
+  44800
+ ],
+ "patch_ps2colour.py": [
+  12836864,
+  1280
+ ],
+ "patch_alphadual.py": [
+  12838144,
+  1792
+ ],
+ "patch_alphamode3.py": [
+  12839936,
+  1280
+ ],
+ "patch_modsmem.py": [
+  12841216,
+  2304
+ ],
+ "patch_ps2brightness.py": [
+  12843520,
+  1024
+ ],
+ "patch_postfx_render.py": [
+  12844544,
+  2304
+ ],
+ "patch_grain.py": [
+  12846848,
+  2560
+ ],
+ "patch_farclip.py": [
+  12849408,
+  1024
+ ],
+ "patch_radiosity.py": [
+  12850432,
+  1024
+ ],
+ "patch_ps2blur.py": [
+  12851456,
+  2816
+ ],
+ "patch_novsync.py": [
+  12854272,
+  1024
+ ],
+ "patch_coronaz.py": [
+  12855296,
+  1024
+ ],
+ "patch_sundim.py": [
+  12856320,
+  1024
+ ]
+}

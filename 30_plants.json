@@ -1,0 +1,20 @@
+{
+  "id": "plants",
+  "name": "PS2 grass table",
+  "group": "Grass",
+  "order": 30,
+  "default": true,
+  "status": "tested",
+  "scripts": [
+    "patch_plants.py"
+  ],
+  "args": [
+    "@PLANTS",
+    "@SURFINFO"
+  ],
+  "summary": "Fills the plant table the PS3 build leaves empty (from the PS2 plants.dat).",
+  "details": "The PS3 never loads plants.dat. This bakes the PS2 plant settings (slot and densities per surface) into the EBOOT, so the grass code has something to place.",
+  "rank": 6,
+  "version": "1.0.0",
+  "frozen": true
+}
