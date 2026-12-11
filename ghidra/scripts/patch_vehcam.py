@@ -1,9 +1,13 @@
 """Free camera in every vehicle, the Hydra too; Hydra thrust lever on the d-pad (2026-12-11). Args: IN.ELF OUT.ELF
 
-1. Right stick in aircraft. PS3 CPad::AimWeaponLeftRight 0x34f058 / AimWeaponUpDown 0x34f350 (android Pad.cpp) return 0
+1. Right stick in aircraft (and the Hydra). PS3 CPad::AimWeaponLeftRight 0x34f058 / AimWeaponUpDown 0x34f350 (android Pad.cpp) return 0
    for the driver of a helicopter or plane (vehicle type +0x5a0 = 3 / 4) and for a flying RC vehicle. The test at
    `lwz r3, 0x5a0(r28)` becomes a branch past it (0x34f0d4 -> 0x34f120, 0x34f3c0 -> 0x34f404). The hydraulics,
    passenger and disabled-controls checks stay.
+   With a pad both functions also return 0 when the vehicle has hydraulics (flags +0x38c & 0x20000, tests at
+   0x34f148 / 0x34f42c): the right stick works the hydraulics. The game sets that flag on the Hydra (its nozzles
+   use the hydraulics field), so its camera never moved even standing still (owner test 1.5.0); model 520 skips
+   that test now (its nozzles are on the d-pad lever).
 2. 360-degree look in every vehicle. CCam::Process_FollowCar_SA (0x30f5d0) is a camera on a string: each frame
    f27 = (target - Beta) / max(1, step) (0x3102cc..0x3102e0, target = direction from the trailing string point, so
    the view drifts behind the travel direction), and at 0x310af8 the stick is added: f2 = f25*f29 + f27, capped at
@@ -13,6 +17,10 @@
    Now the stick moves a kept offset O (0xa5fbe8, += f25*f29 per step, wrapped to +-pi) and the camera aims at
    target + O with the game's own pull and smoothing: f2 = wrap(f27*m + O) / m. Without the stick the view keeps O,
    so it can look sideways or backwards for good and still follows the vehicle; push the stick back to centre it.
+   The string point itself is placed from Beta (history[0]/[1] at 0x3110e0/0x311100/0x31117c/0x31119c: sin/cos
+   of 0x94(r26)); those four loads now read Beta - O, so the string follows the un-offset direction and the
+   offset is stable (v1.5.0 aimed at target + O while the string followed Beta: the camera chased itself and spun
+   for ever after any touch of the stick - owner test).
    O starts at 0 for each new vehicle (pointer in 0xa5fbe0). The cap becomes max(row cap, 0.2) so aircraft turn
    the view as fast as cars. Aircraft also keep the 1.3 pitch rule (no pitch pull while the stick moves up/down).
    f1 must not be touched here: it holds pow(fDiffBetaRate, step), read at 0x310b00 (v1.4.0 broke the smoothing
@@ -32,7 +40,7 @@
 4. Radio on d-pad Left / Right in the Hydra. CPad::ChangeStationUp/DownJustDown (0x120250 / 0x1202d8) read mapping
    0xc / 0xd; they are rewritten (same logic) to read VITAL_STATS (0xe, d-pad Left) / GANG_IGNORE (0x2b, Right) when
    FindPlayerVehicle (0x361354) is a Hydra (model 520).
-v1.4.0 kept an angle but clobbered f1; v1.3.0 only stopped the pull while the stick was held; v1.1.0 left the Hydra out; v1.2.0 used the keyboard nozzle toggle on d-pad Right (owner: bad). Both replaced."""
+v1.5.0 spun (string followed Beta) and kept the Hydra lock; v1.4.0 kept an angle but clobbered f1; v1.3.0 only stopped the pull while the stick was held; v1.1.0 left the Hydra out; v1.2.0 used the keyboard nozzle toggle on d-pad Right (owner: bad). Both replaced."""
 import os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cavelib
@@ -145,6 +153,12 @@ assert get(0x588F14) == lis(4, 0x7C) and get(0x588F1C) == lhz(3, 0x87C, 29), "no
 for entry, m in ((0x120250, 0xC), (0x1202D8, 0xD)):
     assert get(entry) == stdu(1, -0x80, 1) and get(entry + 0x14) == li(3, m), "radio function %x moved" % entry
 assert struct.unpack_from(">i", d, cavelib.fileoff(d, 0x7C7F18))[0] == 1
+STRING_BETA = ((0x3110E0, 1), (0x311100, 2), (0x31117C, 1), (0x31119C, 2))
+for at_, reg in STRING_BETA:
+    assert get(at_) == lfs(reg, 0x94, 26) and get(at_ + 4) in (0x4B31D1DD, 0x4B31D1BD, 0x4B31D129, 0x4B31D109) or \
+        get(at_) == lfs(reg, 0x94, 26), "Beta load for the string point moved at %x" % at_
+for at_ in (0x34F148, 0x34F42C):
+    assert get(at_) == lwz(3, 0x38C, 3) and get(at_ + 4) == 0x5463039C, "hydraulics test moved at %x" % at_
 
 at = cavelib.cave(d)
 a = Asm(at)
@@ -232,6 +246,21 @@ a.L("noz_done")
 a.j("b", 0x588F14)
 
 
+# ---- 2b. the string point follows Beta - offset (0x3110e0.. history[0], 0x31117c.. history[1]) ----
+for reg in (1, 2):
+    a.L("beta_f%d" % reg)
+    a(lfs(reg, 0x94, 26), lis(9, OH), lfs(0, OL, 9), fsubs(reg, reg, 0), BLR)
+
+# ---- 1b. Hydra: skip the "hydraulics installed -> right stick is not the camera" rule ----
+for name, after, ret0 in (("hyd_lr", 0x34F168, 0x34F158), ("hyd_ud", 0x34F444, 0x34F43C)):
+    a.L(name)
+    a(lhz(4, 0x22, 3), cmpwi(4, 0x208)); a.j("beq", name + "_on")
+    a(lwz(3, 0x38C, 3), 21 << 26 | 3 << 21 | 3 << 16 | 0 << 11 | 14 << 6 | 14 << 1, cmpwi(3, 0)); a.j("beq", name + "_on")
+    a.j("b", ret0)                                   # hydraulics: right stick is not the camera (as before)
+    a.L(name + "_on")
+    a.j("b", after)
+
+
 # ---- 4. radio wrappers ----
 def radio(name, normal, hydra):
     a.L(name)
@@ -266,6 +295,11 @@ b = lambda frm, to: 18 << 26 | ((to - frm) & 0x03FFFFFC)
 put(0x34F0D4, b(0x34F0D4, 0x34F120))
 put(0x34F3C0, b(0x34F3C0, 0x34F404))
 put(0x310AF8, b(0x310AF8, a.labels["cam"]))
+bl_ = lambda frm, to: 18 << 26 | ((to - frm) & 0x03FFFFFC) | 1
+for at_, reg in STRING_BETA:
+    put(at_, bl_(at_, a.labels["beta_f%d" % reg]))
+put(0x34F148, b(0x34F148, a.labels["hyd_lr"]))
+put(0x34F42C, b(0x34F42C, a.labels["hyd_ud"]))
 put(0x588CB8, b(0x588CB8, a.labels["noz"]))
 put(0x120250, b(0x120250, a.labels["rup"]))
 put(0x1202D8, b(0x1202D8, a.labels["rdn"]))
