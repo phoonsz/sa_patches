@@ -1,6 +1,6 @@
 {
   "id": "controlsclassic",
-  "name": "Controls: classic (PS2)",
+  "name": "Classic controls",
   "group": "Controls",
   "order": 7,
   "default": false,
@@ -14,8 +14,76 @@
   "conflicts": [
     "controlsmodern"
   ],
-  "summary": "PS2 layout: X accelerate, Square brake, R1 handbrake, Circle fire; PS2 cheats work.",
+  "summary": "The PS2 layout: X accelerates, Square brakes; PS2 cheats work.",
   "details": "Locks the game's own classic table (Rockstar's PS3 version of the PS2 layout):\n- on foot: X sprint, Square jump, Circle attack, Triangle enter, L3 crouch, R1 target, L2/R2 weapon switch\n- in vehicles: X accelerate, Square brake/reverse, R1 handbrake, Circle fire, L3 horn, L2/R2 look left/right, Select camera, d-pad up/down radio\nCheats: shoulder buttons in the right order, so PS2 cheat sequences work (same as the modern option).",
   "rank": 4,
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "good": [
+    "Play as on the PS2, cheats included."
+  ],
+  "bad": [
+    "The control scheme option in the menu is ignored.",
+    "Not yet confirmed on a console."
+  ],
+  "contribute": [
+    "Make the layout configurable."
+  ],
+  "pt": {
+    "name": "Controles clássicos",
+    "summary": "O layout do PS2: X acelera, Quadrado freia; os códigos do PS2 funcionam.",
+    "good": [
+      "Jogue como no PS2, com os códigos."
+    ],
+    "bad": [
+      "A opção de controles do menu é ignorada.",
+      "Ainda não confirmado num console."
+    ],
+    "contribute": [
+      "Deixar o layout configurável."
+    ]
+  },
+  "tab": "gameplay",
+  "required": false,
+  "addresses": [
+    [
+      "0xDDE48",
+      4
+    ],
+    [
+      "0xDE6C4",
+      4
+    ],
+    [
+      "0xDF1BC",
+      4
+    ],
+    [
+      "0xDF3EC",
+      4
+    ],
+    [
+      "0xDFFB4",
+      4
+    ],
+    [
+      "0xE0894",
+      4
+    ],
+    [
+      "0x629C5C",
+      4
+    ],
+    [
+      "0x629C88",
+      4
+    ],
+    [
+      "0x629D68",
+      24
+    ],
+    [
+      "0x629DF4",
+      20
+    ]
+  ]
 }

@@ -1,0 +1,20 @@
+{
+  "default": false,
+  "status": "untested",
+  "args": [],
+  "conflicts": [],
+  "deps": [],
+  "version": "1.0.0",
+  "id": "carspeconly",
+  "name": "Car spec-only materials",
+  "group": "Vehicles",
+  "order": 94,
+  "rank": 18,
+  "scripts": [
+    "patch_carspeconly.py"
+  ],
+  "needs": [],
+  "summary": "Car parts with only a sun glint still draw it, like the PS2.",
+  "details": "The PS3 skipped the FX path for materials with specular and no reflection; the PS2 draws the spec dot on them.",
+  "release": false
+}

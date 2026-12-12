@@ -14,8 +14,38 @@
   "needs": [
     "postfx"
   ],
-  "summary": "Noise over night vision / thermal goggles, PS2 style.",
+  "summary": "Noise over night and thermal vision.",
   "details": "Makes the grain texture again and refills it every frame with the PS2 alpha rule.",
   "rank": 16,
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "good": [
+    "The film grain of the goggles, as on the PS2."
+  ],
+  "bad": [],
+  "contribute": [
+    "Check the grain size at 1080p."
+  ],
+  "pt": {
+    "name": "Granulado do PS2",
+    "summary": "Ruído sobre a visão noturna e térmica.",
+    "good": [
+      "O granulado dos óculos, como no PS2."
+    ],
+    "bad": [],
+    "contribute": [
+      "Conferir o tamanho do grão em 1080p."
+    ]
+  },
+  "tab": "image",
+  "required": false,
+  "addresses": [
+    [
+      "0x5E653C",
+      4
+    ],
+    [
+      "0x5E65D4",
+      4
+    ]
+  ]
 }

@@ -1,0 +1,16 @@
+{
+  "id": "carrefl",
+  "name": "PS2 car reflections",
+  "group": "Vehicles",
+  "order": 92,
+  "default": false,
+  "status": "untested",
+  "scripts": [
+    "patch_carrefl.py"
+  ],
+  "summary": "Cars reflect their own reflection texture like on the PS2, not a mirror of the city.",
+  "details": "The PS3 used the mobile phone's highest reflection setting: cars mirrored a live render of the city around you (an extra scene render every frame), coloured parts without a reflection got a faint chrome, light/dark paints were boosted and the 'x' reflection maps were cut to 1/8.\nNow every car uses the reflection texture and strength from its own model (DFF), like the PS2: no city mirror, no fake chrome, no colour boost.\nStill different from the PS2: the reflection is blended instead of added and the PS2's small specular dot is not drawn.\n1.0.0: first version.",
+  "rank": 14,
+  "version": "1.0.0",
+  "release": false
+}

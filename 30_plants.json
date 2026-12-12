@@ -12,9 +12,43 @@
     "@PLANTS",
     "@SURFINFO"
   ],
-  "summary": "Fills the plant table the PS3 build leaves empty (from the PS2 plants.dat).",
+  "summary": "Fills the plant table the PS3 build leaves empty.",
   "details": "The PS3 never loads plants.dat. This bakes the PS2 plant settings (slot and densities per surface) into the EBOOT, so the grass code has something to place.",
   "rank": 6,
-  "version": "1.0.0",
-  "frozen": true
+  "version": "1.1.0",
+  "frozen": true,
+  "good": [
+    "The PS3 never loads plants.dat, so it has no grass at all. This is the first half of bringing it back."
+  ],
+  "bad": [
+    "Does nothing visible alone."
+  ],
+  "contribute": [
+    "Load plants.dat at run time so it can be edited without rebuilding."
+  ],
+  "pt": {
+    "name": "Tabela de grama do PS2",
+    "summary": "Preenche a tabela de plantas que o PS3 deixa vazia.",
+    "good": [
+      "O PS3 nunca lê o plants.dat, por isso não tem grama nenhuma. Esta é a primeira metade para trazê-la de volta."
+    ],
+    "bad": [
+      "Sozinho não muda nada na tela."
+    ],
+    "contribute": [
+      "Ler o plants.dat durante o jogo, para editar sem remontar o EBOOT."
+    ]
+  },
+  "tab": "world",
+  "required": true,
+  "gamefiles": [
+    "DATA/PLANTS.DAT",
+    "DATA/SURFINFO.DAT"
+  ],
+  "addresses": [
+    [
+      "0x12F678",
+      4
+    ]
+  ]
 }

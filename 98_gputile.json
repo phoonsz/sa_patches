@@ -1,0 +1,69 @@
+{
+  "id": "gputile",
+  "name": "GPU tiled memory",
+  "group": "Performance",
+  "order": 98,
+  "default": false,
+  "status": "tested",
+  "scripts": [
+    "patch_gputile.py"
+  ],
+  "isolated": false,
+  "needs": [
+    "grassmem"
+  ],
+  "deps": [
+    "cavelib.py"
+  ],
+  "summary": "Puts the screen buffers in tiled video memory, which the PS3 game never did.",
+  "details": "2026-12-12: imports cellGcmSetTileInfo / cellGcmBindTile in place of two unused timing functions and makes two tile regions over the existing buffers. Found while measuring the wheat field (GPU bound, 15 fps).\n2026-12-12: ps2_grass_9 (with this) hung the GPU of the real PS3 at the first game frame (black screen); RPCS3 runs it. Do not use until isolated.\n2026-12-12 v2: GUESS, not proven: the hang came from the region ending inside the buffer the scene is drawn in. Now one region per buffer (64 KiB aligned). On the PS3: small rectangles on the \"press X\" screen; stopped there, so the hang point (after loading a new game) was never reached. DO NOT USE on the console.\n2026-12-12 v3: regions of 0x3A0000 (736 rows: whole blocks of 32), buffers allocated that big. Untested on the console.\n2026-12-12: v3 works on the console (ps2_grass_14). v4: a sixth buffer, so the 3D scene's depth is tiled too. Untested.",
+  "version": "1.4.0",
+  "good": [
+    "Much faster transparency with the same picture: in the heaviest wheat field, 15 fps became 30 fps."
+  ],
+  "bad": [
+    "Uses somewhat more video memory.",
+    "Tested at 720p only."
+  ],
+  "contribute": [
+    "Test 1080p; check other areas and report."
+  ],
+  "pt": {
+    "name": "Memória de vídeo em blocos (tiled)",
+    "summary": "Coloca os buffers de tela em memória tiled, o que o jogo de PS3 nunca fez.",
+    "good": [
+      "Transparência muito mais rápida com a mesma imagem: no trigal mais pesado, 15 fps viraram 30 fps."
+    ],
+    "bad": [
+      "Usa um pouco mais de memória de vídeo.",
+      "Testado somente em 720p."
+    ],
+    "contribute": [
+      "Testar em 1080p; conferir outras áreas e relatar."
+    ]
+  },
+  "tab": "performance",
+  "required": false,
+  "addresses": [
+    [
+      "0x178D8",
+      4
+    ],
+    [
+      "0x17E10",
+      4
+    ],
+    [
+      "0x19954",
+      20
+    ],
+    [
+      "0x6FDD18",
+      24
+    ],
+    [
+      "0x77E62C",
+      4
+    ]
+  ]
+}

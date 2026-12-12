@@ -1,6 +1,6 @@
 {
   "id": "controlsmodern",
-  "name": "Controls: modern",
+  "name": "Modern controls",
   "group": "Controls",
   "order": 6,
   "default": true,
@@ -14,8 +14,76 @@
   "conflicts": [
     "controlsclassic"
   ],
-  "summary": "Modern layout (R2 accelerate, L2 brake), always; PS2 cheats work.",
+  "summary": "R2 accelerates, L2 brakes; PS2 cheats work.",
   "details": "Locks the game's own \"Standard\" control table (the PS3 default), whatever the menu's Control Scheme setting says.\nCheats: the shoulder buttons reach the cheat code in the right order (L1/L2 and R1/R2 were swapped), so PS2 cheat sequences work.",
   "rank": 3,
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "good": [
+    "A fixed modern layout, and cheat button sequences from the PS2 work again."
+  ],
+  "bad": [
+    "The control scheme option in the menu is ignored.",
+    "Not yet confirmed on a console."
+  ],
+  "contribute": [
+    "Make the layout configurable."
+  ],
+  "pt": {
+    "name": "Controles modernos",
+    "summary": "R2 acelera, L2 freia; os códigos do PS2 funcionam.",
+    "good": [
+      "Um layout moderno fixo, e as sequências de códigos do PS2 voltam a funcionar."
+    ],
+    "bad": [
+      "A opção de controles do menu é ignorada.",
+      "Ainda não confirmado num console."
+    ],
+    "contribute": [
+      "Deixar o layout configurável."
+    ]
+  },
+  "tab": "gameplay",
+  "required": false,
+  "addresses": [
+    [
+      "0xDDE48",
+      4
+    ],
+    [
+      "0xDE6C4",
+      4
+    ],
+    [
+      "0xDF1BC",
+      4
+    ],
+    [
+      "0xDF3EC",
+      4
+    ],
+    [
+      "0xDFFB4",
+      4
+    ],
+    [
+      "0xE0894",
+      4
+    ],
+    [
+      "0x629C5C",
+      4
+    ],
+    [
+      "0x629C88",
+      4
+    ],
+    [
+      "0x629D68",
+      24
+    ],
+    [
+      "0x629DF4",
+      20
+    ]
+  ]
 }

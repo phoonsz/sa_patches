@@ -1,0 +1,20 @@
+{
+  "default": false,
+  "status": "untested",
+  "args": [],
+  "conflicts": [],
+  "deps": [],
+  "version": "1.0.0",
+  "id": "carlight",
+  "name": "PS2 car light level",
+  "group": "Vehicles",
+  "order": 93,
+  "rank": 17,
+  "scripts": [
+    "patch_carlight.py"
+  ],
+  "needs": [],
+  "summary": "Cars lit like the PS2: no mobile x1.5 on their light.",
+  "details": "The mobile code multiplies the light of cars by 1.5; the PS2 does not (measured in a PS2 GS dump). Only the paint light call of CVehicle::SetupLighting is scaled by 1/1.5.",
+  "release": false
+}

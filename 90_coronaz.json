@@ -1,6 +1,6 @@
 {
   "id": "coronaz",
-  "name": "Sun glow over everything",
+  "name": "PS2 sun glare",
   "group": "Sun",
   "order": 90,
   "default": true,
@@ -8,8 +8,38 @@
   "scripts": [
     "patch_coronaz.py"
   ],
-  "summary": "Corona glow drawn without the forced depth test (PS2 behaviour).",
+  "summary": "The sun glow is drawn over the whole picture.",
   "details": "PC/mobile hide the sun glow behind every car and tree. The PS2 draws it over the whole picture. One call removed.",
   "rank": 14,
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "good": [
+    "The sun dazzles over cars and trees as on the PS2, instead of disappearing behind them."
+  ],
+  "bad": [
+    "If you know the PC version, a glow drawn over objects may look odd."
+  ],
+  "contribute": [
+    "Compare the glow size and colour with a PS2."
+  ],
+  "pt": {
+    "name": "Ofuscamento do sol do PS2",
+    "summary": "O brilho do sol é desenhado por cima da imagem inteira.",
+    "good": [
+      "O sol ofusca por cima de carros e árvores como no PS2, em vez de sumir atrás deles."
+    ],
+    "bad": [
+      "Quem conhece a versão de PC pode estranhar o brilho por cima dos objetos."
+    ],
+    "contribute": [
+      "Comparar tamanho e cor do brilho com um PS2."
+    ]
+  },
+  "tab": "image",
+  "required": false,
+  "addresses": [
+    [
+      "0x5CA520",
+      4
+    ]
+  ]
 }

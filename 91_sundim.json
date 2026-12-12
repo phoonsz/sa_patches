@@ -1,6 +1,6 @@
 {
   "id": "sundim",
-  "name": "Sun dims the scene",
+  "name": "PS2 sun dimming",
   "group": "Sun",
   "order": 91,
   "default": true,
@@ -8,8 +8,62 @@
   "scripts": [
     "patch_sundim.py"
   ],
-  "summary": "Lights darken while the sun is in view, as on the PS2.",
+  "summary": "The scene darkens while you look at the sun.",
   "details": "The PS3 wrote the sun's dimming value to one address and the lighting read another (always 1.0). Eight loads now read the right value.",
   "rank": 13,
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "good": [
+    "Fixes a PS3 bug: the dimming value was written to one place and read from another, so it never worked."
+  ],
+  "bad": [
+    "The picture gets darker when the sun is in view (as intended)."
+  ],
+  "contribute": [
+    "Measure the dimming against a PS2."
+  ],
+  "pt": {
+    "name": "Escurecimento do sol do PS2",
+    "summary": "A cena escurece quando você olha para o sol.",
+    "good": [
+      "Corrige um bug do PS3: o valor era gravado num lugar e lido de outro, então nunca funcionava."
+    ],
+    "bad": [
+      "A imagem fica mais escura com o sol na tela (é o esperado)."
+    ],
+    "contribute": [
+      "Medir o escurecimento contra um PS2."
+    ]
+  },
+  "tab": "image",
+  "required": false,
+  "addresses": [
+    [
+      "0x37D60C",
+      4
+    ],
+    [
+      "0x60C454",
+      24
+    ],
+    [
+      "0x60C480",
+      4
+    ],
+    [
+      "0x60C498",
+      4
+    ],
+    [
+      "0x60C4C0",
+      4
+    ],
+    [
+      "0x60C4DC",
+      4
+    ],
+    [
+      "0x60C56C",
+      4
+    ]
+  ]
 }

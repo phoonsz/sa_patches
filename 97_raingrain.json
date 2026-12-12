@@ -1,0 +1,23 @@
+{
+  "default": false,
+  "status": "untested",
+  "args": [],
+  "conflicts": [],
+  "deps": [],
+  "version": "1.0.0",
+  "id": "raingrain",
+  "name": "PS2 rain grain",
+  "group": "Weather",
+  "order": 97,
+  "rank": 21,
+  "scripts": [
+    "patch_raingrain.py"
+  ],
+  "needs": [
+    "postfx",
+    "grain"
+  ],
+  "summary": "Screen grain while it rains, like the PS2.",
+  "details": "PS2 CPostEffects::Render calls Grain(counter/4) while raining outside (counter follows 128 x rain). Mobile removed the call; this puts back the PS2 test and call.",
+  "release": false
+}

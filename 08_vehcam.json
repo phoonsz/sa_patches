@@ -1,6 +1,6 @@
 {
   "id": "vehcam",
-  "name": "Aircraft camera + Hydra car camera and d-pad lever",
+  "name": "Aircraft camera and Hydra",
   "group": "Camera",
   "order": 8,
   "default": true,
@@ -8,8 +8,72 @@
   "scripts": [
     "patch_vehcam.py"
   ],
-  "summary": "Right stick turns the camera in planes and helicopters. The Hydra uses the same camera as a car, thrust lever on d-pad Up/Down, radio on Left/Right.",
+  "summary": "The right stick turns the camera in planes and helicopters.",
   "details": "Camera: the right stick now works in planes and helicopters (the game ignored it there). Cars, bikes and boats keep the original camera.\nHydra: it uses exactly the camera of an ordinary car (like a Phoenix or Sabre), so the right stick moves the view even when it stands still.\nHydra thrust lever (only the Hydra): it starts hovering; d-pad Down = jet flight; Up from jet = hover; Up again = reverse thrust (moves backwards); Down = back to hover. Radio stations: d-pad Left/Right.\nNot changed: in a car with hydraulics (lowriders) the right stick still works the hydraulics.\n1.7.0: car cameras back to the original, Hydra gets the car camera. 1.3.0-1.6.0: camera experiments. 1.2.0: nozzle toggle on d-pad Right. 1.1.0: Hydra left out. 1.0.0: first version.",
   "rank": 5,
-  "version": "1.7.0"
+  "version": "1.7.0",
+  "good": [
+    "Look around while flying. The Hydra gets the car camera and a thrust lever on the d-pad."
+  ],
+  "bad": [
+    "Hydra controls change: radio moves to d-pad Left/Right.",
+    "Not yet confirmed on a console."
+  ],
+  "contribute": [
+    "Test on a real PS3; a better camera for cars."
+  ],
+  "pt": {
+    "name": "Câmera de aviões e Hydra",
+    "summary": "O analógico direito gira a câmera em aviões e helicópteros.",
+    "good": [
+      "Olhe em volta voando. O Hydra ganha a câmera de carro e uma alavanca de empuxo no direcional."
+    ],
+    "bad": [
+      "Os controles do Hydra mudam: o rádio vai para Esquerda/Direita.",
+      "Ainda não confirmado num console."
+    ],
+    "contribute": [
+      "Testar num PS3 real; uma câmera melhor para carros."
+    ]
+  },
+  "tab": "gameplay",
+  "required": false,
+  "addresses": [
+    [
+      "0x120250",
+      4
+    ],
+    [
+      "0x1202D8",
+      4
+    ],
+    [
+      "0x30F840",
+      4
+    ],
+    [
+      "0x310818",
+      4
+    ],
+    [
+      "0x34F0D4",
+      4
+    ],
+    [
+      "0x34F148",
+      4
+    ],
+    [
+      "0x34F3C0",
+      4
+    ],
+    [
+      "0x34F42C",
+      4
+    ],
+    [
+      "0x588CB8",
+      4
+    ]
+  ]
 }

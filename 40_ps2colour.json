@@ -8,8 +8,42 @@
   "scripts": [
     "patch_ps2colour.py"
   ],
-  "summary": "Screen colour filter uses the PS2 formula from timecyc.dat.",
+  "summary": "The screen colour filter of the PS2, from timecyc.dat.",
   "details": "PS2: out = src*rgb1/128 + src*rgb2/128*a2/128.\nPS3 used colorcycle.dat and only the hue of the filter colours. After this patch colorcycle.dat has no effect and the picture gets the PS2 tint.",
   "rank": 8,
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "good": [
+    "Brings back the PS2 colours: the warm, tinted picture the game was designed with."
+  ],
+  "bad": [
+    "colorcycle.dat stops having any effect, so mods that edit it do nothing."
+  ],
+  "contribute": [
+    "Compare more hours and weathers with a PS2 and report differences."
+  ],
+  "pt": {
+    "name": "Filtro de cor do PS2",
+    "summary": "O filtro de cor de tela do PS2, lido do timecyc.dat.",
+    "good": [
+      "Traz de volta as cores do PS2: a imagem quente e tingida com que o jogo foi desenhado."
+    ],
+    "bad": [
+      "O colorcycle.dat deixa de ter efeito; mods que o editam não fazem mais nada."
+    ],
+    "contribute": [
+      "Comparar mais horários e climas com um PS2 e relatar diferenças."
+    ]
+  },
+  "tab": "image",
+  "required": false,
+  "addresses": [
+    [
+      "0x5E7470",
+      4
+    ],
+    [
+      "0x5E7580",
+      4
+    ]
+  ]
 }

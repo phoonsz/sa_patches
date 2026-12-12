@@ -1,6 +1,6 @@
 {
   "id": "postfx",
-  "name": "Post effects chain",
+  "name": "Post effects",
   "group": "Post effects",
   "order": 50,
   "default": true,
@@ -14,8 +14,78 @@
     "--heat-no-mask",
     "--thermal-single"
   ],
-  "summary": "Brings back CPostEffects::Render: night/thermal vision, heat haze, speed FX, CCTV...",
+  "summary": "Night and thermal vision, heat haze, speed effects, CCTV.",
   "details": "The PS3 never called the PC/PS2 post-effects chain. This calls it again, with a GPU screen copy (the CPU copy aborted on PS3), heat haze without stencil (no white screen), single-load thermal vision.",
   "rank": 15,
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "good": [
+    "Restores effects the PS3 version never ran: goggles, heat haze, speed blur, camera screens."
+  ],
+  "bad": [
+    "Some extra GPU work while an effect is on screen."
+  ],
+  "contribute": [
+    "Test every effect and compare with the PS2."
+  ],
+  "pt": {
+    "name": "Efeitos de tela",
+    "summary": "Visão noturna e térmica, calor no asfalto, efeito de velocidade, câmeras.",
+    "good": [
+      "Devolve efeitos que a versão de PS3 nunca executava: óculos, ondas de calor, velocidade, telas de câmera."
+    ],
+    "bad": [
+      "Um pouco mais de trabalho da GPU enquanto um efeito está na tela."
+    ],
+    "contribute": [
+      "Testar cada efeito e comparar com o PS2."
+    ]
+  },
+  "tab": "image",
+  "required": true,
+  "addresses": [
+    [
+      "0x35364",
+      4
+    ],
+    [
+      "0x345048",
+      4
+    ],
+    [
+      "0x5E0DE8",
+      4
+    ],
+    [
+      "0x5E1514",
+      4
+    ],
+    [
+      "0x5E21F4",
+      4
+    ],
+    [
+      "0x5E25B4",
+      4
+    ],
+    [
+      "0x5E5B00",
+      4
+    ],
+    [
+      "0x5E6248",
+      4
+    ],
+    [
+      "0x5E67E8",
+      4
+    ],
+    [
+      "0x5E7798",
+      12
+    ],
+    [
+      "0x5E78C8",
+      4
+    ]
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "id": "radiosity",
-  "name": "PS2 radiosity (bloom)",
+  "name": "PS2 bloom",
   "group": "Post effects",
   "order": 70,
   "default": true,
@@ -19,5 +19,43 @@
     "radiosityultra"
   ],
   "rank": 17,
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "good": [
+    "The soft glow around bright sky, lights and walls that the PS2 had and the PS3 lost to a broken mobile port."
+  ],
+  "bad": [
+    "Heavy: about six full screens of extra work each frame; can lower the frame rate."
+  ],
+  "contribute": [
+    "A cheaper version that looks the same (see the two faster variants)."
+  ],
+  "pt": {
+    "name": "Bloom do PS2",
+    "summary": "O brilho do PS2 nas áreas claras.",
+    "good": [
+      "O brilho suave em volta do céu, luzes e paredes claras que o PS2 tinha e o PS3 perdeu num port mobile quebrado."
+    ],
+    "bad": [
+      "Pesado: cerca de seis telas inteiras de trabalho a mais por quadro; pode baixar o FPS."
+    ],
+    "contribute": [
+      "Uma versão mais barata com o mesmo visual (veja as duas variantes rápidas)."
+    ]
+  },
+  "tab": "image",
+  "required": false,
+  "addresses": [
+    [
+      "0x5E33A8",
+      2824
+    ],
+    [
+      "0x5E62E0",
+      4
+    ],
+    [
+      "0x5E65E4",
+      4
+    ]
+  ]
 }

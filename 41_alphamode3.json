@@ -1,6 +1,6 @@
 {
   "id": "alphamode3",
-  "name": "Alpha mode 3 (blend, no cut)",
+  "name": "Old alpha mode",
   "group": "Colour and light",
   "order": 41,
   "default": false,
@@ -11,8 +11,34 @@
   "conflicts": [
     "alphadual"
   ],
-  "summary": "OLD: alphamode 3 = blending without the alpha test. Replaced by the PS2 alpha test (alphadual).",
+  "summary": "Old method, replaced by PS2 transparency.",
   "details": "Unused texdb alphamode 3 is made to mean: blend on, alpha test off. Modes 0-2 unchanged. Used by the grass textures so faint blade edges are not cut.",
   "rank": 10,
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "good": [
+    "Kept only for people with old grass textures."
+  ],
+  "bad": [
+    "Obsolete: use PS2 transparency instead."
+  ],
+  "contribute": [],
+  "pt": {
+    "name": "Modo alfa antigo",
+    "summary": "Método antigo, substituído pela transparência do PS2.",
+    "good": [
+      "Mantido só para quem tem texturas de grama antigas."
+    ],
+    "bad": [
+      "Obsoleto: use a transparência do PS2."
+    ],
+    "contribute": []
+  },
+  "tab": "image",
+  "required": false,
+  "addresses": [
+    [
+      "0x240E8",
+      4
+    ]
+  ]
 }

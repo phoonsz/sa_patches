@@ -1,0 +1,28 @@
+{
+  "default": false,
+  "status": "untested",
+  "args": [],
+  "conflicts": [],
+  "deps": [],
+  "version": "1.0.0",
+  "id": "carfxps2",
+  "name": "PS2 car reflections and glint",
+  "group": "Vehicles",
+  "order": 95,
+  "rank": 19,
+  "scripts": [
+    "patch_carfxps2.py"
+  ],
+  "needs": [
+    "carspeconly",
+    "grain",
+    "radiosity"
+  ],
+  "summary": "Car reflection, 'x' reflection, sun glint and glass computed with the PS2 formulas.",
+  "details": "C code (carfx.c) computes the PS2 env matrix, Env1/Env2 offsets, colours and spec per material and sends them to the shaders (needs mods/PS3Cache.dat v5 and PS2 vehicles imported with --uv2-in-weights). Glass: two passes like the PS2.",
+  "data": [
+    "mods/PS3Cache.dat (car FX v5)",
+    "mods/texdb/gta3.img (PS2 vehicles, UV2)"
+  ],
+  "release": false
+}

@@ -1,6 +1,6 @@
 {
   "id": "grassdraw",
-  "name": "PS2 grass drawing",
+  "name": "PS2 grass",
   "group": "Grass",
   "order": 31,
   "default": true,
@@ -15,6 +15,7 @@
   ],
   "isolated": false,
   "needs": [
+    "grassmem",
     "modsmem",
     "plants"
   ],
@@ -29,14 +30,87 @@
     "../../ps2/MODELS/GRASS/GRASS3_2.DFF",
     "../../ps2/MODELS/GRASS/GRASS3_3.DFF",
     "../../ps2/MODELS/GRASS/GRASS3_4.DFF",
-    "grass_texgain_ps2.json"
+    "grass_texgain_ps2.json",
+    "spubuild.py",
+    "../grassdraw/spu/grass_spu.c",
+    "../grassdraw/spu/crt0.s",
+    "../grassdraw/spu/spu.ld"
   ],
-  "summary": "Draws the grass like the PS2 (Rust code compiled into the EBOOT).",
-  "details": "Compiles grassdraw/grass_ps2.rs for PowerPC and calls it where the empty CPlantMgr::Render was. Wind, colours, sizes and fading follow the PS2.\nSlowest step to build (Rust compile); the builder caches it.\n2026-12-10: batched (RwIm3D, a few draw calls per frame instead of one per plant); colour x255/128 like the PS2 GS.\n2026-12-10b: colour split between texture (txd_gain textures, mods/texdb/txd) and vertex per texture (grass_texgain_ps2.json): the PS2's 2x range without clamping.\n2026-12-10: approved by the owner (build grassbudget): atlas texture, PS2 opacity, one pass, nearest-first budget.",
+  "summary": "The grass of the PS2: same placement, wind, colours and fading.",
+  "details": "Compiles grassdraw/grass_ps2.rs for PowerPC and calls it where the empty CPlantMgr::Render was. Wind, colours, sizes and fading follow the PS2.\nSlowest step to build (Rust compile); the builder caches it.\n2026-12-10: batched (RwIm3D, a few draw calls per frame instead of one per plant); colour x255/128 like the PS2 GS.\n2026-12-10b: colour split between texture (txd_gain textures, mods/texdb/txd) and vertex per texture (grass_texgain_ps2.json): the PS2's 2x range without clamping.\n2026-12-10: approved by the owner (build grassbudget): atlas texture, PS2 opacity, one pass, nearest-first budget.\n2026-12-11 (v17, build ps2_grass_1): the PS2 VU1 program literally: VU random stream per record, sqrt spread, list order (no sort), frustum test per triangle only (no budget, no per-plant cull), 'creates plants' flag. Untested in game; old code grass_ps2.rs.v16.\n2026-12-12 (v20): the plants are made on an SPU (grassdraw/spu/grass_spu.c, spu-gcc 9.5 in WSL); the PPU only writes the records and draws the returned chunks. Falls back to the PPU code if the SPU cannot start. Needs grassmem.",
   "data": [
     "grass models and textures in gta3.img (mods)"
   ],
   "rank": 7,
-  "version": "1.0.0",
-  "frozen": true
+  "version": "2.0.0",
+  "frozen": true,
+  "recommends": [
+    "gputile"
+  ],
+  "good": [
+    "Grass that should have been in the game: wheat fields, lawns and weeds as on the PS2, made on the Cell SPU.",
+    "99% finished."
+  ],
+  "bad": [
+    "With a single blade card in front of you, looking toward distant grass, the far grass can look as if it stood in front of the ground next to it.",
+    "Costs a lot of GPU: use it together with GPU tiled memory.",
+    "Needs grass models and textures in mods; the program makes them from your own games with your gtatool."
+  ],
+  "contribute": [
+    "The far-grass ordering problem above is the missing 1%. The author will not work on it; contributions are welcome.",
+    "Drawing code: ghidra/grassdraw/grass_ps2.rs; SPU code: ghidra/grassdraw/spu/grass_spu.c."
+  ],
+  "pt": {
+    "name": "Grama do PS2",
+    "summary": "A grama do PS2: mesma posição, vento, cores e sumiço com a distância.",
+    "good": [
+      "Grama que deveria estar no jogo: trigais, gramados e mato como no PS2, gerados no SPU do Cell.",
+      "99% concluído."
+    ],
+    "bad": [
+      "Quando há só um \"sprite\" de grama na sua frente e você olha na direção de outra grama distante, a distante pode parecer mais à frente do que o chão ao lado dela.",
+      "Custa muita GPU: use junto com a memória de vídeo em blocos (tiled).",
+      "Precisa dos modelos e texturas de grama em mods; o programa os faz a partir dos seus jogos usando o seu gtatool."
+    ],
+    "contribute": [
+      "A ordem da grama distante descrita acima é o 1% que falta. O autor não vai trabalhar nisso; contribuições são bem-vindas.",
+      "Código de desenho: ghidra/grassdraw/grass_ps2.rs; código do SPU: ghidra/grassdraw/spu/grass_spu.c."
+    ]
+  },
+  "tab": "world",
+  "required": false,
+  "gamefiles": [
+    "DATA/PLANTS.DAT",
+    "DATA/SURFINFO.DAT",
+    "MODELS/GRASS/GRASS2_1.DFF",
+    "MODELS/GRASS/GRASS2_2.DFF",
+    "MODELS/GRASS/GRASS2_3.DFF",
+    "MODELS/GRASS/GRASS2_4.DFF",
+    "MODELS/GRASS/GRASS3_1.DFF",
+    "MODELS/GRASS/GRASS3_2.DFF",
+    "MODELS/GRASS/GRASS3_3.DFF",
+    "MODELS/GRASS/GRASS3_4.DFF"
+  ],
+  "addresses": [
+    [
+      "0x4E26C",
+      4
+    ],
+    [
+      "0x12DBB0",
+      4
+    ],
+    [
+      "0x12E008",
+      4
+    ],
+    [
+      "0x344E40",
+      4
+    ],
+    [
+      "0x752AC0",
+      4
+    ]
+  ]
 }

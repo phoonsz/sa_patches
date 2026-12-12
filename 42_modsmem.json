@@ -1,6 +1,6 @@
 {
   "id": "modsmem",
-  "name": "Mods folder (required)",
+  "name": "Mods folder",
   "group": "Base",
   "order": 42,
   "default": true,
@@ -8,12 +8,54 @@
   "scripts": [
     "patch_modsmem.py"
   ],
-  "summary": "Loads replaced game files from USRDIR/mods. Required by every patch that uses game files; it is switched on with them.",
+  "summary": "Files in USRDIR/mods replace the game's files.",
   "details": "Every file the game opens is first looked up in USRDIR/mods/<path as spelled in the .obb>. If it is there, that copy is used instead of the one in PS3Data.obb / PS3DataMain.obb.\nNeeded by every mod that ships data files (PS2 timecyc, grass models, stream.ini, skin...).",
   "data": [
     "USRDIR/mods/..."
   ],
   "rank": 1,
   "required": true,
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "good": [
+    "Mod the game by dropping files into USRDIR/mods: no repacking of the big archives, the originals stay untouched.",
+    "Indispensable: every patch that needs game files depends on it."
+  ],
+  "bad": [
+    "A large mods folder makes loading slower.",
+    "Files are replaced whole; adding a model to an .img also needs a rebuilt MINFO.BIN."
+  ],
+  "contribute": [
+    "Merge mods inside an archive instead of replacing whole files, or rebuild MINFO.BIN in memory."
+  ],
+  "pt": {
+    "name": "Pasta de mods",
+    "summary": "Arquivos em USRDIR/mods substituem os do jogo.",
+    "good": [
+      "Modifique o jogo colocando arquivos em USRDIR/mods: sem remontar os arquivos grandes, os originais ficam intactos.",
+      "Indispensável: todo patch que precisa de arquivos do jogo depende dele."
+    ],
+    "bad": [
+      "Uma pasta mods grande deixa o carregamento mais lento.",
+      "Os arquivos são substituídos por inteiro; adicionar um modelo num .img também exige refazer o MINFO.BIN."
+    ],
+    "contribute": [
+      "Juntar mods dentro de um arquivo em vez de trocar o arquivo inteiro, ou refazer o MINFO.BIN na memória."
+    ]
+  },
+  "tab": "base",
+  "indispensable": true,
+  "addresses": [
+    [
+      "0x13CD4",
+      4
+    ],
+    [
+      "0x33CF28",
+      4
+    ],
+    [
+      "0x33CF60",
+      4
+    ]
+  ]
 }

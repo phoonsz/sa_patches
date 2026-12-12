@@ -1,0 +1,33 @@
+{
+  "id": "grassmem",
+  "name": "Grass memory",
+  "group": "Grass",
+  "order": 99,
+  "default": true,
+  "status": "tested",
+  "scripts": [
+    "patch_grassmem.py"
+  ],
+  "summary": "A small block of memory the grass needs.",
+  "details": "2026-12-12: extends the data segment's .bss to 0xC30000; grass_ps2.rs keeps its SPU thread, frame counter and control block at 0xC2FF00. Last in the order because grain, radiosity and carfxps2 place their own .bss at the segment end first.",
+  "rank": 8,
+  "needs": [],
+  "version": "1.0.0",
+  "good": [
+    "Required by PS2 grass; switched on with it."
+  ],
+  "bad": [],
+  "contribute": [],
+  "pt": {
+    "name": "Memória da grama",
+    "summary": "Um pequeno bloco de memória que a grama usa.",
+    "good": [
+      "Exigido pela grama do PS2; é ligado junto com ela."
+    ],
+    "bad": [],
+    "contribute": []
+  },
+  "tab": "world",
+  "required": true,
+  "addresses": []
+}

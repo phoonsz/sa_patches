@@ -1,6 +1,6 @@
 {
   "id": "radiosityultra",
-  "name": "PS2 radiosity (bloom), ultra fast",
+  "name": "Fastest bloom",
   "group": "Post effects",
   "order": 73,
   "default": false,
@@ -12,7 +12,7 @@
     "postfx",
     "grain"
   ],
-  "summary": "PS2 bloom at about 40% of the normal cost (720p). Slightly rougher glow edges.",
+  "summary": "PS2 bloom at about 40% of the normal cost.",
   "details": "Like the fast version, plus: the screen is shrunk to 1/4 size in one step instead of two (1/2 then 1/4), all small steps stay in one texture, and the front buffer is not updated after the glow (only the speed blur reads it; it then shows the picture without glow). Full-screen work per frame: about 2.4 screens (normal 6, fast 3.7). The one-step shrink skips some pixels, so the glow can flicker a little on thin bright lines.",
   "args": [
     "--ultra"
@@ -22,5 +22,45 @@
     "radiosityfast"
   ],
   "rank": 19,
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "good": [
+    "The glow for much less GPU time."
+  ],
+  "bad": [
+    "Glow edges are rougher and can flicker on thin bright lines.",
+    "Not yet confirmed on a console."
+  ],
+  "contribute": [
+    "A better one-step shrink that skips no pixels."
+  ],
+  "pt": {
+    "name": "Bloom ultrarrápido",
+    "summary": "Bloom do PS2 por uns 40% do custo normal.",
+    "good": [
+      "O brilho gastando muito menos GPU."
+    ],
+    "bad": [
+      "As bordas do brilho ficam mais grosseiras e podem piscar em linhas finas claras.",
+      "Ainda não confirmado num console."
+    ],
+    "contribute": [
+      "Uma redução em um passo que não pule pixels."
+    ]
+  },
+  "tab": "performance",
+  "required": false,
+  "addresses": [
+    [
+      "0x5E33A8",
+      2828
+    ],
+    [
+      "0x5E62E0",
+      4
+    ],
+    [
+      "0x5E65E4",
+      4
+    ]
+  ]
 }

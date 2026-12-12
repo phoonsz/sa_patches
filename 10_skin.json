@@ -25,5 +25,71 @@
   "needs": [
     "modsmem"
   ],
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "good": [
+    "Choose your character, with working animations in game and in cutscenes. Without skin.txt the game is unchanged."
+  ],
+  "bad": [
+    "While a skin is set, CJ's clothes and body changes are not shown."
+  ],
+  "contribute": [
+    "Test more models; choose the skin from an in-game menu."
+  ],
+  "pt": {
+    "name": "Skin do jogador",
+    "summary": "Jogue com qualquer modelo indicado em mods/skin.txt, inclusive nas cenas.",
+    "good": [
+      "Escolha o seu personagem, com animações funcionando no jogo e nas cenas. Sem skin.txt o jogo não muda."
+    ],
+    "bad": [
+      "Com uma skin escolhida, as roupas e mudanças de corpo do CJ não aparecem."
+    ],
+    "contribute": [
+      "Testar mais modelos; escolher a skin por um menu no jogo."
+    ]
+  },
+  "tab": "gameplay",
+  "required": false,
+  "addresses": [
+    [
+      "0x2AA8B8",
+      4
+    ],
+    [
+      "0x2AF8A4",
+      4
+    ],
+    [
+      "0x2AF9A8",
+      4
+    ],
+    [
+      "0x2AFA88",
+      4
+    ],
+    [
+      "0x2B0804",
+      4
+    ],
+    [
+      "0x2B0FD4",
+      4
+    ],
+    [
+      "0x3CFCB8",
+      4
+    ],
+    [
+      "0x3E2458",
+      4
+    ],
+    [
+      "0x3E2C40",
+      4
+    ],
+    [
+      "0x46A960",
+      4
+    ]
+  ]
 }

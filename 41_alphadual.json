@@ -1,6 +1,6 @@
 {
   "id": "alphadual",
-  "name": "PS2 alpha test (dual pass)",
+  "name": "PS2 transparency",
   "group": "Colour and light",
   "order": 41,
   "default": true,
@@ -11,11 +11,45 @@
   "conflicts": [
     "alphamode3"
   ],
-  "summary": "PS2 alpha test: texels below the cut are blended without Z write (second pass on the render thread).",
+  "summary": "Soft edges on leaves, fences and hair, like the PS2.",
   "details": "The PS2 never discards texels: low-alpha texels are blended but do not write depth.\nPass 1 is the game's draw (cut-out, Z written). Pass 2 repeats only the final GPU draw on the render thread with the inverse alpha test, depth write off and alpha blending.\nZ2..Z6 (second draw on the game side) gave a dark red world; this version (build AD) works in RPCS3 (2026-12-10). Replaces alphamode3.\n2026-12-10: --mode3-single: grass (alphamode 3) is one blended pass without the alpha test, as the PS2 draws it (ZMSK, RGB_ONLY): half the grass GPU work.\n2026-12-10b: --mode3-single taken out again: without Z writes far grass was drawn over near grass (owner).\n2026-12-10e: --mode3-single back on. Grass never writes Z (render state 8 = 0), so with the test on the wrapper only drew every grass pixel a second time for nothing; the far-over-near seen with it came from the texture grouping (fixed by the atlas).",
   "args": [
     "--mode3-single"
   ],
   "rank": 9,
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "good": [
+    "Cut-out textures keep their faint edges instead of being clipped hard: fuller trees and smoother fences."
+  ],
+  "bad": [
+    "Those objects are drawn twice, which costs GPU time where there is a lot of foliage."
+  ],
+  "contribute": [
+    "Draw the second pass only where it is visible."
+  ],
+  "pt": {
+    "name": "Transparência do PS2",
+    "summary": "Bordas suaves em folhas, cercas e cabelos, como no PS2.",
+    "good": [
+      "Texturas recortadas mantêm as bordas fracas em vez de serem cortadas seco: árvores mais cheias e cercas mais lisas."
+    ],
+    "bad": [
+      "Esses objetos são desenhados duas vezes, o que custa GPU onde há muita folhagem."
+    ],
+    "contribute": [
+      "Desenhar a segunda passada só onde ela aparece."
+    ]
+  },
+  "tab": "image",
+  "required": false,
+  "addresses": [
+    [
+      "0x240E8",
+      4
+    ],
+    [
+      "0x7527F0",
+      12
+    ]
+  ]
 }

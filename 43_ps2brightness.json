@@ -1,6 +1,6 @@
 {
   "id": "ps2brightness",
-  "name": "PS2 brightness setting",
+  "name": "PS2 brightness",
   "group": "Colour and light",
   "order": 43,
   "default": true,
@@ -8,8 +8,38 @@
   "scripts": [
     "patch_ps2brightness.py"
   ],
-  "summary": "Menu brightness only changes the ambient light, as on the PS2.",
+  "summary": "The menu brightness changes only the ambient light.",
   "details": "The PS3 applied the brightness twice: to the ambient light and to the whole picture. The screen step is removed.",
   "rank": 11,
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "good": [
+    "Fixes a PS3 mistake: brightness was applied twice and washed out the picture."
+  ],
+  "bad": [
+    "The brightness slider now changes less than before."
+  ],
+  "contribute": [
+    "Check night scenes on more TVs and report."
+  ],
+  "pt": {
+    "name": "Brilho do PS2",
+    "summary": "O brilho do menu muda só a luz ambiente.",
+    "good": [
+      "Corrige um erro do PS3: o brilho era aplicado duas vezes e lavava a imagem."
+    ],
+    "bad": [
+      "O controle de brilho agora muda menos do que antes."
+    ],
+    "contribute": [
+      "Conferir cenas noturnas em mais TVs e relatar."
+    ]
+  },
+  "tab": "image",
+  "required": false,
+  "addresses": [
+    [
+      "0x5E78F4",
+      4
+    ]
+  ]
 }

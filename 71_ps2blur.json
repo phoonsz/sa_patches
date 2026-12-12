@@ -1,6 +1,6 @@
 {
   "id": "ps2blur",
-  "name": "PS2 colour filter blur",
+  "name": "PS2 soft picture",
   "group": "Post effects",
   "order": 71,
   "default": true,
@@ -15,5 +15,39 @@
   "summary": "The soft double image of the PS2 colour filter.",
   "details": "The PS2 adds its second filter layer shifted by a few pixels, which softens the picture. Mixed in before the final blit.",
   "rank": 20,
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "good": [
+    "The smooth, slightly doubled look of the PS2 picture, which hides hard edges."
+  ],
+  "bad": [
+    "The picture looks less sharp. That is the PS2, but not everyone likes it."
+  ],
+  "contribute": [
+    "A strength setting read from a file in mods."
+  ],
+  "pt": {
+    "name": "Imagem suave do PS2",
+    "summary": "A imagem dupla e suave do filtro de cor do PS2.",
+    "good": [
+      "O visual macio e levemente duplicado do PS2, que esconde serrilhados."
+    ],
+    "bad": [
+      "A imagem fica menos nítida. É o PS2, mas nem todos gostam."
+    ],
+    "contribute": [
+      "Um ajuste de intensidade lido de um arquivo na pasta mods."
+    ]
+  },
+  "tab": "image",
+  "required": false,
+  "addresses": [
+    [
+      "0x5E6248",
+      4
+    ],
+    [
+      "0x5E6284",
+      4
+    ]
+  ]
 }

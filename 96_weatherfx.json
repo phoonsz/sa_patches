@@ -1,0 +1,20 @@
+{
+  "default": false,
+  "status": "untested",
+  "args": [],
+  "conflicts": [],
+  "deps": [],
+  "version": "1.0.0",
+  "id": "weatherfx",
+  "name": "PS2 weather fog",
+  "group": "Weather",
+  "order": 96,
+  "rank": 20,
+  "scripts": [
+    "patch_weatherfx.py"
+  ],
+  "needs": [],
+  "summary": "Water fog, moving fog and volumetric clouds drawn again, like the PS2.",
+  "details": "Mobile RenderEffects dropped CWaterLevel::RenderWaterFog, CClouds::MovingFogRender and CClouds::VolumetricCloudsRender; the functions are still in the EBOOT. They are called again in the PS2 order after CWaterCannons::Render.",
+  "release": false
+}
